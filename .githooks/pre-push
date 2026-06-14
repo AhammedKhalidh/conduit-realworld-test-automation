@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Runs broader QA checks before push
+
+if command -v powershell >/dev/null 2>&1; then
+  powershell -ExecutionPolicy Bypass -File "scripts/qa-hooks/pre-push.ps1"
+  exit $?
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -File "scripts/qa-hooks/pre-push.ps1"
+  exit $?
+fi
+
+echo "PowerShell not found. Cannot run pre-push QA hook." >&2
+exit 1

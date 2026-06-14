@@ -1,0 +1,10 @@
+{
+  "spec_dir": "src/spec",
+  "spec_files": ["**/*.spec.ts"],
+  "helpers": [],
+  "requires": [
+    "./jasmine-bootstrap.js"
+  ],
+  "stopSpecOnExpectationFailure": false,
+  "random": false
+}

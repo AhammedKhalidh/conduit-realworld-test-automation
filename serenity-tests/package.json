@@ -1,0 +1,36 @@
+{
+  "name": "conduit-serenity-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serenity/JS + Jasmine Screenplay tests for Conduit RealWorld",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('./target', { recursive: true, force: true })\"",
+    "test": "npm run clean && jasmine --config=jasmine.json",
+    "test:api": "npm run clean && jasmine --config=jasmine.api.json",
+    "test:web": "npm run clean && jasmine --config=jasmine.web.json",
+    "test:ci": "node -e \"const {execSync:x}=require('child_process'),o={stdio:'inherit'};x('npm run clean',o);let c=0;try{x('jasmine --config=jasmine.json',o)}catch(e){c=e.status||1}x('npm run report',o);process.exit(c)\"",
+    "test:api:ci": "node -e \"const {execSync:x}=require('child_process'),o={stdio:'inherit'};x('npm run clean',o);let c=0;try{x('jasmine --config=jasmine.api.json',o)}catch(e){c=e.status||1}x('npm run report',o);process.exit(c)\"",
+    "test:web:ci": "node -e \"const {execSync:x}=require('child_process'),o={stdio:'inherit'};x('npm run clean',o);let c=0;try{x('jasmine --config=jasmine.web.json',o)}catch(e){c=e.status||1}x('npm run report',o);process.exit(c)\"",
+    "typecheck": "tsc --noEmit",
+    "report": "serenity-bdd run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.1",
+    "@serenity-js/assertions": "3.43.3",
+    "@serenity-js/console-reporter": "3.43.3",
+    "@serenity-js/core": "3.43.3",
+    "@serenity-js/jasmine": "3.43.3",
+    "@serenity-js/local-server": "3.43.3",
+    "@serenity-js/playwright": "3.43.3",
+    "@serenity-js/rest": "3.43.3",
+    "@serenity-js/serenity-bdd": "3.43.3",
+    "@serenity-js/web": "3.43.3",
+    "@types/jasmine": "^5.1.9",
+    "@types/node": "^24.0.1",
+    "axios": "^1.10.0",
+    "jasmine": "^5.13.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.8.3"
+  }
+}

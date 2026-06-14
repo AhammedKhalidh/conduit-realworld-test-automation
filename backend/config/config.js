@@ -6,7 +6,8 @@ module.exports = {
     database: process.env.DEV_DB_NAME,
     host: process.env.DEV_DB_HOSTNAME,
     dialect: process.env.DEV_DB_DIALECT,
-    logging: process.env.DEV_DB_LOGGING,
+    logging: process.env.DEV_DB_LOGGING === "true",
+    storage: process.env.DEV_DB_STORAGE, // For SQLite
   },
   test: {
     username: process.env.TEST_DB_USERNAME,
@@ -25,3 +26,4 @@ module.exports = {
     logging: process.env.PROD_DB_LOGGING,
   },
 };
+console.log("DIALECT:", process.env.DEV_DB_DIALECT);

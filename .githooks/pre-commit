@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Runs QA guardrails before commit
+
+if command -v powershell >/dev/null 2>&1; then
+  powershell -ExecutionPolicy Bypass -File "scripts/qa-hooks/pre-commit.ps1"
+  exit $?
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -File "scripts/qa-hooks/pre-commit.ps1"
+  exit $?
+fi
+
+echo "PowerShell not found. Cannot run pre-commit QA hook." >&2
+exit 1

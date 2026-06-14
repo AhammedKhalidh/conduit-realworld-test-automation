@@ -17,6 +17,10 @@ function DropdownMenu() {
     setDropdown((prev) => !prev);
   };
 
+  const handleMouseLeave = () => {
+    setDropdown(false);
+  };
+
   return (
     <li className="nav-item dropdown">
       <div
@@ -30,7 +34,7 @@ function DropdownMenu() {
       <div
         className="dropdown-menu"
         style={{ display: dropdown ? "block" : "none" }}
-        onMouseLeave={handleClick}
+        onMouseLeave={handleMouseLeave}
       >
         <DropdownItem
           icon="ion-person"
