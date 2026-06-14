@@ -31,7 +31,6 @@ jobs:
       TEST_BASE_URL: http://localhost:3001
       HEADLESS: true
       NODE_ENV: development
-      JWT_KEY: ${{ secrets.JWT_KEY || 'supersecretkey_example' }}
       DEV_DB_DIALECT: sqlite
       DEV_DB_STORAGE: ${{ github.workspace }}/backend/database.sqlite
       DEV_DB_LOGGING: "false"
@@ -68,17 +67,35 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build UI and validate API source
+        env:
+          JWT_KEY: ${{ secrets.JWT_KEY }}
         run: |
+          if [ -z "$JWT_KEY" ]; then
+            export JWT_KEY=supersecretkey_example
+          fi
+          test -n "$JWT_KEY" || (echo "JWT_KEY is missing" && exit 1)
+          node -e "console.log('JWT_KEY present for build/validation:', !!process.env.JWT_KEY)"
           npm run build -w frontend
           node --check backend/index.js
 
       - name: Prepare SQLite database and run migrations
+        env:
+          JWT_KEY: ${{ secrets.JWT_KEY }}
         run: |
+          if [ -z "$JWT_KEY" ]; then
+            export JWT_KEY=supersecretkey_example
+          fi
           rm -f backend/database.sqlite
           npm run sqlz -- db:migrate
 
       - name: Start backend on 3001
+        env:
+          JWT_KEY: ${{ secrets.JWT_KEY }}
         run: |
+          if [ -z "$JWT_KEY" ]; then
+            export JWT_KEY=supersecretkey_example
+          fi
+          node -e "console.log('JWT_KEY present before backend start:', !!process.env.JWT_KEY)"
           nohup npm run start -w backend > backend.log 2>&1 &
           echo $! > backend.pid
 
