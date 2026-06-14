@@ -106,9 +106,9 @@ jobs:
         working-directory: serenity-tests
         run: |
           case "${{ inputs.test_scope }}" in
-            api)  npm run clean && jasmine --config=jasmine.api.json ;;
-            web)  npm run clean && jasmine --config=jasmine.web.json ;;
-            both) npm run clean && jasmine --config=jasmine.json ;;
+            api)  npm run test:api ;;
+            web)  npm run test:web ;;
+            both) npm run test ;;
             *)
               echo "Unsupported test scope: ${{ inputs.test_scope }}"
               exit 1
